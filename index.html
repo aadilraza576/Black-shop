@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Black Shop</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#f1f3f6;color:#212121}
+header{background:#111;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+header h1{font-size:20px;letter-spacing:1px}
+.hbtn{background:#fff;color:#111;border:none;padding:8px 12px;border-radius:6px;font-weight:bold;font-size:13px}
+.search{padding:10px 14px;background:#111}
+.search input{width:100%;padding:10px;border-radius:6px;border:none;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#ddd}
+.cinfo{padding:8px}
+.cname{font-size:13px;height:34px;overflow:hidden}
+.cprice{font-size:16px;font-weight:bold;margin-top:4px}
+.cold{font-size:12px;color:#888;text-decoration:line-through;margin-left:6px;font-weight:normal}
+.coff{font-size:12px;color:#388e3c;margin-left:6px}
+.rate{display:inline-block;background:#388e3c;color:#fff;font-size:12px;font-weight:bold;padding:2px 6px;border-radius:4px;margin-top:5px}
+.rcount{font-size:12px;color:#777;margin-left:4px}
+.page{display:none}
+.page.show{display:block}
+.empty{padding:40px;text-align:center;color:#777}
+.dback{background:#111;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.dback button{background:none;border:none;color:#fff;font-size:22px}
+.dbox{background:#fff;margin-bottom:8px;padding:14px}
+.gallery{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}
+.gallery img{width:100%;max-width:420px;height:380px;object-fit:cover;flex:0 0 auto;scroll-snap-align:center;border-radius:6px;background:#ddd}
+.dname{font-size:18px;margin-top:10px}
+.dprice{font-size:24px;font-weight:bold;margin-top:6px}
+.dprice small{font-size:14px;color:#888;text-decoration:line-through;font-weight:normal;margin-left:8px}
+.dprice span{font-size:14px;color:#388e3c;margin-left:8px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sz{border:2px solid #ccc;border-radius:6px;padding:8px 16px;font-weight:bold;background:#fff}
+.sz.on{border-color:#111;background:#111;color:#fff}
+.sectitle{font-size:16px;font-weight:bold;margin-bottom:8px}
+.spec{display:flex;border-bottom:1px solid #eee;padding:8px 0;font-size:14px}
+.spec b{width:40%;color:#666;font-weight:normal}
+.spec span{width:60%}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.bar .track{flex:1;background:#e0e0e0;height:8px;border-radius:4px}
+.bar .fill{background:#388e3c;height:8px;border-radius:4px}
+.big{font-size:34px;font-weight:bold}
+.rev{border-top:1px solid #eee;padding:10px 0}
+.rev .rtop{display:flex;gap:8px;align-items:center}
+.rev .rtext{font-size:14px;margin-top:6px}
+.rev .rwho{font-size:12px;color:#888;margin-top:4px}
+.buybar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ddd}
+.buybar button{flex:1;padding:14px;border:none;font-size:15px;font-weight:bold;border-radius:6px}
+.b1{background:#fff;border:2px solid #111!important;color:#111}
+.b2{background:#25d366;color:#fff}
+.fld{width:100%;padding:10px;margin-bottom:6px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="home" class="page show">
+<header>
+<h1>BLACK SHOP</h1>
+<div><button class="hbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button> <button class="hbtn" onclick="openAdminLogin()">Admin</button></div>
+</header>
+<div class="search"><input id="q" placeholder="Search products" oninput="renderList()"></div>
+<div class="grid" id="list"></div>
+</div>
+
+<div id="detail" class="page">
+<div class="dback"><button onclick="goHome()">&#8592;</button><b>Product details</b></div>
+<div class="dbox">
+<div class="gallery" id="dgallery"></div>
+<div class="dname" id="dname"></div>
+<div id="drate"></div>
+<div class="dprice" id="dprice"></div>
+</div>
+<div class="dbox"><div class="sectitle">Select size</div><div class="sizes" id="dsizes"></div></div>
+<div class="dbox"><div class="sectitle">Product details</div><div id="dspecs"></div></div>
+<div class="dbox"><div class="sectitle">Description</div><div id="ddesc" style="font-size:14px;line-height:1.5"></div></div>
+<div class="dbox"><div class="sectitle">Ratings and reviews</div><div id="dratings"></div><div id="dreviews"></div></div>
+<div class="buybar"><button class="b1" onclick="addToCart()">Add to cart</button><button class="b2" onclick="buyNow()">Order on WhatsApp</button></div>
+</div>
+
+<div id="cart" class="page">
+<div class="dback"><button onclick="goHome()">&#8592;</button><b>Your cart</b></div>
+<div id="cartItems"></div>
+<div class="dbox" id="cartForm" style="display:none">
+<input class="fld" id="cName" placeholder="Your name">
+<input class="fld" id="cPhone" placeholder="Phone number">
+<textarea class="fld" id="cAddr" placeholder="Full delivery address"></textarea>
+<button class="hbtn" style="background:#25d366;color:#fff;width:100%;padding:14px" onclick="placeOrder()">Place order on WhatsApp</button>
+</div>
+</div>
+
+<div id="admin" class="page">
+<div class="dback"><button onclick="goHome()">&#8592;</button><b>Admin panel</b></div>
+<div class="dbox">
+<div class="sectitle">Add or edit product</div>
+<input id="aId" type="hidden">
+<input class="fld" id="aName" placeholder="Product name">
+<input class="fld" id="aPrice" type="number" placeholder="Selling price">
+<input class="fld" id="aMrp" type="number" placeholder="Original price (MRP)">
+<input class="fld" id="aSizes" placeholder="Sizes, comma separated: S,M,L,XL">
+<textarea class="fld" id="aImgs" placeholder="Photo links, one per line"></textarea>
+<input class="fld" id="aFabric" placeholder="Fabric, e.g. 100% cotton">
+<input class="fld" id="aFit" placeholder="Fit, e.g. Regular fit">
+<input class="fld" id="aCare" placeholder="Wash care, e.g. Machine wash cold">
+<input class="fld" id="aColor" placeholder="Color">
+<input class="fld" id="aSleeve" placeholder="Sleeve or type, e.g. Half sleeve">
+<textarea class="fld" id="aDesc" placeholder="Description"></textarea>
+<input class="fld" id="aRating" type="number" step="0.1" max="5" placeholder="Rating out of 5, e.g. 4.3">
+<input class="fld" id="aRcount" type="number" placeholder="Number of ratings, e.g. 128">
+<textarea class="fld" id="aReviews" placeholder="Reviews, one per line: Name | stars | text"></textarea>
+<button class="hbtn" style="background:#111;color:#fff;width:100%;padding:12px" onclick="saveProduct()">Save product</button>
+</div>
+<div class="dbox"><div class="sectitle">Your products</div><div id="aList"></div></div>
+</div>
+
+<script>
+var WHATSAPP='917479646066';
+var ADMIN_PASS='1234';
+var products=JSON.parse(localStorage.getItem('bs_products')||'null')||[
+{id:1,name:'Black Cotton T-Shirt',price:499,mrp:999,sizes:['S','M','L','XL'],imgs:['https://picsum.photos/seed/tee1/600/700','https://picsum.photos/seed/tee2/600/700'],fabric:'100% cotton',fit:'Regular fit',care:'Machine wash cold',color:'Black',sleeve:'Half sleeve',desc:'Soft everyday t-shirt with a clean look.',rating:4.3,rcount:128,reviews:[{n:'Rahul',s:5,t:'Great quality and fits well.'},{n:'Aman',s:4,t:'Good fabric for the price.'}]}
+];
+var cart=JSON.parse(localStorage.getItem('bs_cart')||'[]');
+var cur=null,curSize=null;
+function save(){localStorage.setItem('bs_products',JSON.stringify(products));localStorage.setItem('bs_cart',JSON.stringify(cart));}
+function show(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show')});document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+function goHome(){show('home');renderList();}
+function off(p){return p.mrp>p.price?Math.round((p.mrp-p.price)*100/p.mrp):0;}
+function renderList(){
+var q=document.getElementById('q').value.toLowerCase();var h='';
+products.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1}).forEach(function(p){
+h+='<div class="card" onclick="openDetail('+p.id+')"><img src="'+p.imgs[0]+'"><div class="cinfo"><div class="cname">'+p.name+'</div><div class="cprice">&#8377;'+p.price+(p.mrp>p.price?'<span class="cold">&#8377;'+p.mrp+'</span><span class="coff">'+off(p)+'% off</span>':'')+'</div><span class="rate">'+p.rating+' &#9733;</span><span class="rcount">('+p.rcount+')</span></div></div>';});
+document.getElementById('list').innerHTML=h||'<div class="empty">No products found</div>';
+document.getElementById('cartCount').innerText=cart.length;}
+function openDetail(id){
+cur=products.find(function(p){return p.id==id});curSize=null;var p=cur;
+document.getElementById('dgallery').innerHTML=p.imgs.map(function(u){return '<img src="'+u+'">'}).join('');
+document.getElementById('dname').innerText=p.name;
+document.getElementById('drate').innerHTML='<span class="rate">'+p.rating+' &#9733;</span><span class="rcount">'+p.rcount+' ratings</span>';
+document.getElementById('dprice').innerHTML='&#8377;'+p.price+(p.mrp>p.price?'<small>&#8377;'+p.mrp+'</small><span>'+off(p)+'% off</span>':'');
+document.getElementById('dsizes').innerHTML=p.sizes.map(function(s){return '<div class="sz" onclick="pickSize(this,\''+s+'\')">'+s+'</div>'}).join('');
+var sp=[['Fabric',p.fabric],['Fit',p.fit],['Wash care',p.care],['Color',p.color],['Type',p.sleeve]];
+document.getElementById('dspecs').innerHTML=sp.filter(function(x){return x[1]}).map(function(x){return '<div class="spec"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+document.getElementById('ddesc').innerText=p.desc||'';
+var cnt=[0,0,0,0,0,0];p.reviews.forEach(function(r){cnt[r.s]++});var tot=p.reviews.length||1;
+var bars='<div class="big">'+p.rating+' &#9733;</div><div style="font-size:13px;color:#777;margin-bottom:8px">'+p.rcount+' ratings</div>';
+for(var i=5;i>=1;i--){bars+='<div class="bar"><span>'+i+' &#9733;</span><div class="track"><div class="fill" style="width:'+(cnt[i]*100/tot)+'%"></div></div><span>'+cnt[i]+'</span></div>';}
+document.getElementById('dratings').innerHTML=bars;
+document.getElementById('dreviews').innerHTML=p.reviews.map(function(r){return '<div class="rev"><div class="rtop"><span class="rate">'+r.s+' &#9733;</span></div><div class="rtext">'+r.t+'</div><div class="rwho">'+r.n+' | Verified buyer</div></div>'}).join('');
+show('detail');}
+function pickSize(el,s){curSize=s;document.querySelectorAll('.sz').forEach(function(x){x.classList.remove('on')});el.classList.add('on');}
+function addToCart(){if(!curSize){alert('Please select a size first');return;}cart.push({id:cur.id,name:cur.name,price:cur.price,size:curSize});save();document.getElementById('cartCount').innerText=cart.length;alert('Added to cart');}
+function buyNow(){if(!curSize){alert('Please select a size first');return;}var m='New order%0A'+encodeURIComponent(cur.name+' | Size: '+curSize+' | Rs '+cur.price);window.open('https://wa.me/'+WHATSAPP+'?text='+m);}
+function openCart(){
+var h='';var t=0;
+cart.forEach(function(c,i){t+=c.price;h+='<div class="dbox"><b>'+c.name+'</b><div>Size: '+c.size+' | &#8377;'+c.price+'</div><button class="hbtn" style="background:#eee" onclick="rmCart('+i+')">Remove</button></div>';});
+if(!cart.length)h='<div class="empty">Your cart is empty</div>';else h+='<div class="dbox"><b>Total: &#8377;'+t+'</b></div>';
+document.getElementById('cartItems').innerHTML=h;
+document.getElementById('cartForm').style.display=cart.length?'block':'none';show('cart');}
+function rmCart(i){cart.splice(i,1);save();openCart();}
+function placeOrder(){
+var n=document.getElementById('cName').value,ph=document.getElementById('cPhone').value,a=document.getElementById('cAddr').value;
+if(!n||!ph||!a){alert('Please fill name, phone and address');return;}
+var t=0;var m='New order%0AName: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(ph)+'%0AAddress: '+encodeURIComponent(a)+'%0A';
+cart.forEach(function(c){t+=c.price;m+=encodeURIComponent('- '+c.name+' | Size '+c.size+' | Rs '+c.price)+'%0A';});
+m+='Total: Rs '+t;window.open('https://wa.me/'+WHATSAPP+'?text='+m);cart=[];save();goHome();}
+function openAdminLogin(){var p=prompt('Enter admin password');if(p===ADMIN_PASS){renderAdmin();show('admin');}else if(p!==null){alert('Wrong password');}}
+function renderAdmin(){document.getElementById('aList').innerHTML=products.map(function(p){return '<div class="spec"><span style="width:60%">'+p.name+'</span><span style="width:40%"><button class="hbtn" style="background:#eee" onclick="editP('+p.id+')">Edit</button> <button class="hbtn" style="background:#fbebeb" onclick="delP('+p.id+')">Delete</button></span></div>'}).join('');}
+function saveProduct(){
+var id=document.getElementById('aId').value;
+var revs=document.getElementById('aReviews').value.split('\n').filter(function(l){return l.trim()}).map(function(l){var x=l.split('|');return {n:(x[0]||'Customer').trim(),s:parseInt(x[1])||5,t:(x[2]||'').trim()}});
+var o={id:id?parseInt(id):Date.now(),name:document.getElementById('aName').value,price:+document.getElementById('aPrice').value,mrp:+document.getElementById('aMrp').value,sizes:document.getElementById('aSizes').value.split(',').map(function(s){return s.trim()}).filter(Boolean),imgs:document.getElementById('aImgs').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),fabric:document.getElementById('aFabric').value,fit:document.getElementById('aFit').value,care:document.getElementById('aCare').value,color:document.getElementById('aColor').value,sleeve:document.getElementById('aSleeve').value,desc:document.getElementById('aDesc').value,rating:+document.getElementById('aRating').value||4,rcount:+document.getElementById('aRcount').value||0,reviews:revs};
+if(!o.name||!o.price||!o.imgs.length||!o.sizes.length){alert('Name, price, sizes and at least one photo are required');return;}
+if(id){products=products.map(function(p){return p.id==o.id?o:p});}else{products.push(o);}
+save();clearForm();renderAdmin();alert('Saved');}
+function clearForm(){['aId','aName','aPrice','aMrp','aSizes','aImgs','aFabric','aFit','aCare','aColor','aSleeve','aDesc','aRating','aRcount','aReviews'].forEach(function(i){document.getElementById(i).value=''});}
+function editP(id){
+var p=products.find(function(x){return x.id==id});
+document.getElementById('aId').value=p.id;document.getElementById('aName').value=p.name;document.getElementById('aPrice').value=p.price;document.getElementById('aMrp').value=p.mrp;document.getElementById('aSizes').value=p.sizes.join(',');document.getElementById('aImgs').value=p.imgs.join('\n');document.getElementById('aFabric').value=p.fabric;document.getElementById('aFit').value=p.fit;document.getElementById('aCare').value=p.care;document.getElementById('aColor').value=p.color;document.getElementById('aSleeve').value=p.sleeve;document.getElementById('aDesc').value=p.desc;document.getElementById('aRating').value=p.rating;document.getElementById('aRcount').value=p.rcount;
+document.getElementById('aReviews').value=p.reviews.map(function(r){return r.n+' | '+r.s+' | '+r.t}).join('\n');window.scrollTo(0,0);}
+function delP(id){if(confirm('Delete this product?')){products=products.filter(function(p){return p.id!=id});save();renderAdmin();}}
+renderList();
+</script>
+</body>
+</html>
