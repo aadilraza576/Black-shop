@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Black Shop</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
@@ -207,6 +210,7 @@ document.getElementById('aId').value=p.id;document.getElementById('aName').value
 document.getElementById('aReviews').value=p.reviews.map(function(r){return r.n+' | '+r.s+' | '+r.t}).join('\n');window.scrollTo(0,0);}
 async function delP(id){if(!confirm('Delete this product?'))return;if(!localStorage.getItem('bs_token')){alert('Save your GitHub token first');return;}var old=products;products=products.filter(function(p){return p.id!=id});try{await syncProducts();renderAdmin();alert('Deleted. Live in 1 to 2 minutes.');}catch(e){products=old;alert('Could not delete: '+e.message);}}
 fetch('products.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){if(Array.isArray(d)){products=d;renderList();}}).catch(function(){});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 renderList();
 </script>
 </body>
