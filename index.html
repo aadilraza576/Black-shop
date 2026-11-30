@@ -55,11 +55,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
 </style>
 </head>
 <body>
-<header><div class="t1"><h1>स्टाइल हाउस</h1><nav><button id="bo">ऑर्डर</button><button id="ba">लॉगिन</button><button id="bc">🛒 कार्ट (<span id="cn">0</span>)</button></nav></div><input id="q" type="search" placeholder="कपड़े, कुर्ता, साड़ी खोजें…"></header>
+<header><div class="t1"><h1 id="sn">स्टाइल हाउस</h1><nav><button id="bo">ऑर्डर</button><button id="ba">लॉगिन</button><button id="bc">🛒 कार्ट (<span id="cn">0</span>)</button></nav></div><input id="q" type="search" placeholder="कपड़े, कुर्ता, साड़ी खोजें…"></header>
 <div id="shop">
 <div class="cats" id="cats"></div>
 <div class="ban" id="ban"></div>
-<div class="tr"><span>🚚 फ्री डिलीवरी ₹999+</span><span>↩️ 7 दिन रिटर्न</span><span>💵 कैश ऑन डिलीवरी</span><span>✅ 100% ओरिजिनल</span></div>
+<div class="tr"><span id="fs">🚚 फ्री डिलीवरी</span><span>↩️ 7 दिन रिटर्न</span><span>💵 कैश ऑन डिलीवरी</span><span>✅ 100% ओरिजिनल</span></div>
 <div class="bar"><span id="rc"></span><select id="so"><option value="0">सॉर्ट: लोकप्रिय</option><option value="1">कम दाम पहले</option><option value="2">ज़्यादा दाम पहले</option><option value="3">ज़्यादा रेटिंग</option></select></div>
 <div class="grid" id="grid"></div>
 </div>
@@ -80,15 +80,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
 
 <script>
 var WA="917479646066";
-var P=[
-{id:1,n:"कॉटन शर्ट",c:"पुरुष",p:599,m:1199,r:4.3,rv:1240,e:"👔",g:"#c7d7ee"},
-{id:2,n:"डेनिम जींस",c:"पुरुष",p:899,m:1799,r:4.1,rv:860,e:"👖",g:"#b9c6dd"},
-{id:3,n:"प्रिंटेड कुर्ता",c:"पुरुष",p:699,m:1399,r:4.4,rv:2100,e:"🥻",g:"#e8d3b0"},
-{id:4,n:"फ्लोरल ड्रेस",c:"महिला",p:999,m:1999,r:4.2,rv:950,e:"👗",g:"#f1c9d0"},
-{id:5,n:"सिल्क साड़ी",c:"महिला",p:1499,m:2999,r:4.5,rv:3200,e:"🥻",g:"#e6b8c8"},
-{id:6,n:"कैज़ुअल टॉप",c:"महिला",p:399,m:799,r:4.0,rv:670,e:"👚",g:"#d5e5cf"},
-{id:7,n:"किड्स टी-शर्ट",c:"बच्चे",p:249,m:499,r:4.2,rv:540,e:"👕",g:"#fbe3a4"},
-{id:8,n:"किड्स फ्रॉक",c:"बच्चे",p:449,m:899,r:4.3,rv:410,e:"👧",g:"#f5cfe0"}];
+var P=[],SH={name:"स्टाइल हाउस",wa:WA,free:999,fee:80,banners:[]},GR=["linear-gradient(120deg,#14213d,#3a506b)","linear-gradient(120deg,#8e2c48,#e0662c)","linear-gradient(120deg,#1b7f6b,#52b788)"];
 var CI={"सब":"🛍️","पुरुष":"👔","महिला":"👗","बच्चे":"🧒"};
 var cat="सब",cart=[],mode="login",cur=null,sel="M",qs="",so=0,wl=[];
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -96,27 +88,27 @@ function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
 function user(){return ld("sh_session",null)}
 function off(x){return Math.round((x.m-x.p)*100/x.m)}
-function prc(x){return '<div class="pr">₹'+x.p+'<s>₹'+x.m+'</s><i>'+off(x)+'% छूट</i></div>'}
+function prc(x){return '<div class="pr">₹'+x.p+(x.m>x.p?'<s>₹'+x.m+'</s><i>'+off(x)+'% छूट</i>':'')+'</div>'}
 function render(){
- $("cats").innerHTML=Object.keys(CI).map(function(c){return '<button class="'+(c==cat?"on":"")+'" data-c="'+c+'"><span>'+CI[c]+'</span>'+c+'</button>'}).join("");
+ var cs=["सब"];P.forEach(function(x){if(cs.indexOf(x.c)<0)cs.push(x.c)});$("cats").innerHTML=cs.map(function(c){return '<button class="'+(c==cat?"on":"")+'" data-c="'+c+'"><span>'+(CI[c]||"🏷️")+'</span>'+c+'</button>'}).join("");
  var l=P.filter(function(x){return(cat=="सब"||x.c==cat)&&x.n.indexOf(qs)>-1});
  if(so==1)l.sort(function(a,b){return a.p-b.p});if(so==2)l.sort(function(a,b){return b.p-a.p});if(so==3)l.sort(function(a,b){return b.r-a.r});
  $("rc").textContent=l.length+" प्रोडक्ट";
- $("grid").innerHTML=l.map(function(x){return '<div class="pc" data-d="'+x.id+'"><button class="hz" data-h="'+x.id+'">'+(wl.indexOf(x.id)>-1?"♥":"♡")+'</button><div class="im" style="background:'+x.g+'">'+x.e+'</div><b>'+x.n+'</b><span class="rt">'+x.r+' ★</span><span class="rv">('+x.rv+')</span>'+prc(x)+'<div class="fd">'+(x.p>=999?"फ्री डिलीवरी":"कल तक डिलीवरी")+'</div></div>'}).join("")||"<div class='pc'>कोई प्रोडक्ट नहीं मिला</div>";
+ $("grid").innerHTML=l.map(function(x){return '<div class="pc" data-d="'+x.id+'"><button class="hz" data-h="'+x.id+'">'+(wl.indexOf(x.id)>-1?"♥":"♡")+'</button><div class="im" style="background:'+(x.g||"#e9e9e9")+'">'+(x.img?'<img src="'+x.img+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:6px">':(x.e||"👕"))+'</div><b>'+x.n+'</b>'+(x.r?'<span class="rt">'+x.r+' ★</span><span class="rv">('+x.rv+')</span>':'')+prc(x)+'<div class="fd">'+(x.p>=SH.free?"फ्री डिलीवरी":"कल तक डिलीवरी")+'</div></div>'}).join("")||"<div class='pc'>कोई प्रोडक्ट नहीं मिला</div>";
  var u=user();$("ba").textContent=u?"👤 "+u.name.split(" ")[0]:"लॉगिन";
  $("cn").textContent=cart.reduce(function(a,b){return a+b.q},0);
 }
 function openD(id){cur=P.filter(function(x){return x.id==id})[0];sel="M";
- $("di").style.background=cur.g;$("di").textContent=cur.e;$("dn").textContent=cur.n;
- $("dr").innerHTML='<span class="rt">'+cur.r+' ★</span><span class="rv">('+cur.rv+' रेटिंग)</span>';
- $("dp").innerHTML='₹'+cur.p+'<s style="color:var(--mut);font-size:14px;font-weight:400;margin:0 6px">₹'+cur.m+'</s><i style="color:var(--gr);font-style:normal;font-size:14px">'+off(cur)+'% छूट</i>';
+ $("di").style.background=cur.g||"#e9e9e9";$("di").innerHTML=cur.img?'<img src="'+cur.img+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:6px">':(cur.e||"👕");$("dn").textContent=cur.n;
+ $("dr").innerHTML=cur.r?'<span class="rt">'+cur.r+' ★</span><span class="rv">('+cur.rv+' रेटिंग)</span>':"";
+ $("dp").innerHTML='₹'+cur.p+(cur.m>cur.p?'<s style="color:var(--mut);font-size:14px;font-weight:400;margin:0 6px">₹'+cur.m+'</s><i style="color:var(--gr);font-style:normal;font-size:14px">'+off(cur)+'% छूट</i>':'');
  $("df").textContent="कैश ऑन डिलीवरी उपलब्ध · 7 दिन में रिटर्न";drawSz();$("dov").className="ov on"}
 function drawSz(){$("sz").innerHTML=["S","M","L","XL"].map(function(s){return '<button class="'+(s==sel?"on":"")+'" data-z="'+s+'">'+s+'</button>'}).join("")}
 function addCur(){var f=cart.filter(function(x){return x.id==cur.id&&x.s==sel})[0];if(f)f.q++;else cart.push({id:cur.id,n:cur.n,p:cur.p,s:sel,q:1});render();toast("कार्ट में जुड़ गया ✓")}
 function total(){return cart.reduce(function(a,b){return a+b.p*b.q},0)}
 function renderCart(){
  $("ci").innerHTML=cart.length?cart.map(function(x,i){return '<div class="row"><span>'+x.n+' ('+x.s+')<br><b>₹'+(x.p*x.q)+'</b></span><span class="qb"><button data-m="'+i+'">−</button>'+x.q+'<button data-pl="'+i+'">+</button></span></div>'}).join(""):"<p>कार्ट खाली है</p>";
- var t=total(),d=t>0&&t<999?80:0;$("tt").textContent="₹"+(t+d)+(d?" (डिलीवरी ₹80)":"");
+ var t=total(),d=t>0&&t<SH.free?SH.fee:0;$("tt").textContent="₹"+(t+d)+(d?" (डिलीवरी ₹"+SH.fee+")":"");
  $("co").style.display=cart.length?"block":"none";$("cn").textContent=cart.reduce(function(a,b){return a+b.q},0);
 }
 function showOrders(){
@@ -161,7 +153,7 @@ $("pl").onclick=function(){
  var nm=$("nmx").value.trim(),ad=$("ad").value.trim(),ph=$("ph").value.trim();
  if(!nm||!ad||ph.length<10){$("ce").textContent="नाम, पता और 10 अंकों का मोबाइल नंबर डालें";return}
  var t=total(),o=ld("sh_orders",[]);
- o.push({id:1001+o.length,email:u.email,items:cart.slice(),tot:t+(t<999?80:0),py:$("py").value,ad:ad+" ("+ph+")",st:"कन्फर्म",dt:new Date().toLocaleString("hi-IN")});
+ o.push({id:1001+o.length,email:u.email,items:cart.slice(),tot:t+(t<SH.free?SH.fee:0),py:$("py").value,ad:ad+" ("+ph+")",st:"कन्फर्म",dt:new Date().toLocaleString("hi-IN")});
  sv("sh_orders",o);var od=o[o.length-1];
  var msg="नया ऑर्डर #"+od.id+"\nनाम: "+nm+"\nमोबाइल: "+ph+"\nपता: "+ad+"\n\n"+od.items.map(function(i){return i.n+" ("+i.s+") ×"+i.q+" = ₹"+(i.p*i.q)}).join("\n")+"\n\nकुल: ₹"+od.tot+"\nपेमेंट: "+od.py;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
@@ -170,9 +162,9 @@ $("pl").onclick=function(){
 function toast(m){var s=$("ts");s.textContent=m;s.style.display="block";setTimeout(function(){s.style.display="none"},1500)}
 var BN=[{t:"सर्दी सेल – 50% तक की छूट",s:"चुने हुए कपड़ों पर, सीमित समय के लिए",g:"linear-gradient(120deg,#14213d,#3a506b)"},{t:"शादी-सीज़न कलेक्शन",s:"साड़ी, कुर्ता और ड्रेस – नए डिज़ाइन",g:"linear-gradient(120deg,#8e2c48,#e0662c)"},{t:"बच्चों के कपड़े ₹249 से",s:"आरामदायक और टिकाऊ",g:"linear-gradient(120deg,#1b7f6b,#52b788)"}],bi=0;
 function bn(){var b=BN[bi%BN.length];$("ban").style.background=b.g;$("ban").innerHTML="<h2 style='margin:0 0 6px;font-size:21px'>"+b.t+"</h2><p style='margin:0;font-size:13px;opacity:.9'>"+b.s+"</p>";bi++}
-bn();setInterval(bn,3500);
-wl=ld("sh_wl",[]);
-setMode("login");render();
+wl=ld("sh_wl",[]);setMode("login");
+function apply(){WA=SH.wa;document.title=SH.name;$("sn").textContent=SH.name;$("fs").textContent="🚚 फ्री डिलीवरी ₹"+SH.free+"+";document.querySelector("footer").innerHTML="<b>"+SH.name+"</b>ऑर्डर या सवाल के लिए WhatsApp करें: +"+SH.wa+"<br>© "+SH.name;document.querySelector(".wa").href="https://wa.me/"+SH.wa;if(SH.banners&&SH.banners.length)BN=SH.banners.map(function(b,i){return{t:b.t,s:b.s,g:GR[i%GR.length]}})}
+fetch("products.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){if(d.shop)for(var k in d.shop)SH[k]=d.shop[k];if(d.products)P=d.products}).catch(function(){}).then(function(){apply();render();bn();setInterval(bn,3500)});
 </script>
 </body>
 </html>

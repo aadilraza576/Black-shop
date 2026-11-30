@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>एडमिन पैनल</title>
+<style>
+:root{--bg:#f1f3f6;--cd:#fff;--tx:#212121;--bd:#ddd;--ac:#14213d}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--cd:#1e1e1e;--tx:#eee;--bd:#333;--ac:#3a506b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans Devanagari",sans-serif;padding:12px;padding-bottom:90px;max-width:640px;margin:auto}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:17px}input,textarea{font:inherit;width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:var(--ac);color:#fff;cursor:pointer}button.s{background:#388e3c}button.d{background:#d32f2f}button.g{background:#777}
+.r{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--bd);padding:8px 0}.r img,.r .ph{width:52px;height:52px;object-fit:cover;border-radius:6px;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:26px}.r div{flex:1;font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:1px solid var(--bd);padding:10px 12px;display:flex;gap:8px}.bar button{flex:1}#m{font-size:13px;padding:4px 0}
+</style></head><body>
+<h2>🛠️ दुकान एडमिन पैनल</h2>
+<div class="c" id="lg"><b>पहली बार: GitHub टोकन डालें</b><input id="tk" type="password" placeholder="github_pat_..."><button id="go">लॉगिन</button><p id="le" style="color:#d32f2f;font-size:13px"></p></div>
+<div id="ap" style="display:none">
+<div class="c"><h2>दुकान की सेटिंग</h2><input id="sn" placeholder="दुकान का नाम"><input id="sw" placeholder="WhatsApp नंबर (91 के साथ)" type="tel"><input id="sf" placeholder="फ्री डिलीवरी इतने रुपये से ऊपर" type="number"><input id="se" placeholder="डिलीवरी चार्ज" type="number"><textarea id="sb" rows="3" placeholder="बैनर: हर लाइन में  हेडिंग | छोटी लाइन"></textarea></div>
+<div class="c"><h2 id="ft">नया प्रोडक्ट जोड़ें</h2><input id="pn" placeholder="प्रोडक्ट का नाम"><input id="pc" list="cl" placeholder="कैटेगरी (जैसे पुरुष, महिला)"><datalist id="cl"></datalist><input id="pp" type="number" placeholder="बेचने का दाम ₹"><input id="pm" type="number" placeholder="पुराना दाम / MRP ₹ (ज़रूरी नहीं)"><input id="pi" type="file" accept="image/*"><div id="pv"></div><button class="s" id="pa">प्रोडक्ट जोड़ें</button> <button class="g" id="pq" style="display:none">रद्द</button></div>
+<div class="c"><h2>मेरे प्रोडक्ट (<span id="cn">0</span>)</h2><div id="pl"></div></div>
+</div>
+<div class="bar"><span id="m" style="flex:2"></span><button class="s" id="sv" style="display:none">💾 सेव करें</button></div>
+<script>
+var O="aadilraza576",R="Black-shop",T=localStorage.getItem("adm")||"",D=null,SHA=null,E=null,PI=null,$=function(i){return document.getElementById(i)};
+function api(p,m,b){return fetch("https://api.github.com/repos/"+O+"/"+R+"/contents/"+p,{method:m||"GET",headers:{Authorization:"Bearer "+T,Accept:"application/vnd.github+json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||r.status);e.st=r.status;throw e}return j})})}
+function msg(t){$("m").textContent=t}
+function load(){msg("लोड हो रहा है…");api("products.json").then(function(j){SHA=j.sha;D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,"")),function(c){return c.charCodeAt(0)})))}).catch(function(e){if(e.st==404){D={shop:{name:"मेरी दुकान",wa:"917479646066",free:999,fee:80,banners:[]},products:[]}}else throw e}).then(function(){$("lg").style.display="none";$("ap").style.display="block";$("sv").style.display="block";fill();draw();msg("")}).catch(function(e){$("lg").style.display="block";$("le").textContent="गड़बड़: "+e.message+" — टोकन जाँचें";msg("")})}
+function fill(){var s=D.shop;$("sn").value=s.name||"";$("sw").value=s.wa||"";$("sf").value=s.free;$("se").value=s.fee;$("sb").value=(s.banners||[]).map(function(b){return b.t+" | "+b.s}).join("\n")}
+function draw(){var cs=[];D.products.forEach(function(p){if(cs.indexOf(p.c)<0)cs.push(p.c)});$("cl").innerHTML=cs.map(function(c){return'<option value="'+c+'">'}).join("");$("cn").textContent=D.products.length;
+$("pl").innerHTML=D.products.map(function(p,i){var im=p.pend||p.img;return'<div class="r">'+(im?'<img src="'+im+'">':'<div class="ph">'+(p.e||"👕")+'</div>')+'<div><b>'+p.n+'</b><br>'+p.c+' · ₹'+p.p+(p.m>p.p?' (पहले ₹'+p.m+')':'')+'</div><button data-e="'+i+'">एडिट</button><button class="d" data-d="'+i+'">हटाएं</button></div>'}).join("")||"अभी कोई प्रोडक्ट नहीं"}
+function rs(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)}
+$("pi").onchange=function(){if(this.files[0])rs(this.files[0],function(u){PI=u;$("pv").innerHTML='<img src="'+u+'" style="width:100px;border-radius:8px;margin:6px 0">'})};
+function clr(){E=null;PI=null;["pn","pc","pp","pm","pi"].forEach(function(i){$(i).value=""});$("pv").innerHTML="";$("ft").textContent="नया प्रोडक्ट जोड़ें";$("pa").textContent="प्रोडक्ट जोड़ें";$("pq").style.display="none"}
+$("pq").onclick=clr;
+$("pa").onclick=function(){var n=$("pn").value.trim(),c=$("pc").value.trim(),p=+$("pp").value,m=+$("pm").value;if(!n||!c||!p){msg("नाम, कैटेगरी और दाम ज़रूरी हैं");return}
+var o=E!=null?D.products[E]:{id:Date.now()};o.n=n;o.c=c;o.p=p;o.m=m||0;if(PI)o.pend=PI;if(E==null)D.products.push(o);clr();draw();msg("अब नीचे 💾 सेव करें दबाएं")};
+document.addEventListener("click",function(e){var t=e.target;if(t.dataset.e){E=+t.dataset.e;var p=D.products[E];$("pn").value=p.n;$("pc").value=p.c;$("pp").value=p.p;$("pm").value=p.m||"";$("ft").textContent="प्रोडक्ट एडिट करें";$("pa").textContent="अपडेट करें";$("pq").style.display="inline-block";window.scrollTo(0,$("ft").offsetTop)}
+if(t.dataset.d&&confirm("ये प्रोडक्ट हटाएं?")){D.products.splice(+t.dataset.d,1);draw();msg("अब नीचे 💾 सेव करें दबाएं")}});
+$("go").onclick=function(){T=$("tk").value.trim();localStorage.setItem("adm",T);load()};
+$("sv").onclick=async function(){try{msg("सेव हो रहा है…");var s=D.shop;s.name=$("sn").value.trim();s.wa=$("sw").value.replace(/\D/g,"");s.free=+$("sf").value||0;s.fee=+$("se").value||0;s.banners=$("sb").value.split("\n").filter(function(l){return l.trim()}).map(function(l){var a=l.split("|");return{t:a[0].trim(),s:(a[1]||"").trim()}});
+for(var i=0;i<D.products.length;i++){var p=D.products[i];if(p.pend){var nm="images/p"+p.id+"_"+Date.now()+".jpg";await api(nm,"PUT",{message:"photo",content:p.pend.split(",")[1]});p.img=nm;delete p.pend}}
+var j=await api("products.json","PUT",{message:"update",content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1)))),sha:SHA||undefined});SHA=j.content.sha;draw();msg("✅ सेव हो गया! साइट पर 1-2 मिनट में दिखेगा")}catch(e){msg("❌ "+e.message)}};
+if(T)load();
+</script></body></html>
