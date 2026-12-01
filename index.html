@@ -9,14 +9,15 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Black Shop</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#f1f3f6;color:#212121}
-header{background:#111;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+:root{--hdr:#111111;--hdrtxt:#ffffff;--acc:#25d366;--bg:#f1f3f6;--bdg:#388e3c;--font:Arial,Helvetica,sans-serif;--cols:2}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font)}
+body{background:var(--bg);color:#212121}
+header{background:var(--hdr);color:var(--hdrtxt);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
 header h1{font-size:20px;letter-spacing:1px}
 .hbtn{background:#fff;color:#111;border:none;padding:8px 12px;border-radius:6px;font-weight:bold;font-size:13px}
-.search{padding:10px 14px;background:#111}
+.search{padding:10px 14px;background:var(--hdr)}
 .search input{width:100%;padding:10px;border-radius:6px;border:none;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:8px;padding:8px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .card img{width:100%;height:190px;object-fit:cover;display:block;background:#ddd}
@@ -24,13 +25,13 @@ header h1{font-size:20px;letter-spacing:1px}
 .cname{font-size:13px;height:34px;overflow:hidden}
 .cprice{font-size:16px;font-weight:bold;margin-top:4px}
 .cold{font-size:12px;color:#888;text-decoration:line-through;margin-left:6px;font-weight:normal}
-.coff{font-size:12px;color:#388e3c;margin-left:6px}
-.rate{display:inline-block;background:#388e3c;color:#fff;font-size:12px;font-weight:bold;padding:2px 6px;border-radius:4px;margin-top:5px}
+.coff{font-size:12px;color:var(--bdg);margin-left:6px}
+.rate{display:inline-block;background:var(--bdg);color:#fff;font-size:12px;font-weight:bold;padding:2px 6px;border-radius:4px;margin-top:5px}
 .rcount{font-size:12px;color:#777;margin-left:4px}
 .page{display:none}
 .page.show{display:block}
 .empty{padding:40px;text-align:center;color:#777}
-.dback{background:#111;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.dback{background:var(--hdr);color:var(--hdrtxt);padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
 .dback button{background:none;border:none;color:#fff;font-size:22px}
 .dbox{background:#fff;margin-bottom:8px;padding:14px}
 .gallery{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory}
@@ -38,17 +39,17 @@ header h1{font-size:20px;letter-spacing:1px}
 .dname{font-size:18px;margin-top:10px}
 .dprice{font-size:24px;font-weight:bold;margin-top:6px}
 .dprice small{font-size:14px;color:#888;text-decoration:line-through;font-weight:normal;margin-left:8px}
-.dprice span{font-size:14px;color:#388e3c;margin-left:8px}
+.dprice span{font-size:14px;color:var(--bdg);margin-left:8px}
 .sizes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .sz{border:2px solid #ccc;border-radius:6px;padding:8px 16px;font-weight:bold;background:#fff}
-.sz.on{border-color:#111;background:#111;color:#fff}
+.sz.on{border-color:var(--hdr);background:var(--hdr);color:var(--hdrtxt)}
 .sectitle{font-size:16px;font-weight:bold;margin-bottom:8px}
 .spec{display:flex;border-bottom:1px solid #eee;padding:8px 0;font-size:14px}
 .spec b{width:40%;color:#666;font-weight:normal}
 .spec span{width:60%}
 .bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
 .bar .track{flex:1;background:#e0e0e0;height:8px;border-radius:4px}
-.bar .fill{background:#388e3c;height:8px;border-radius:4px}
+.bar .fill{background:var(--bdg);height:8px;border-radius:4px}
 .big{font-size:34px;font-weight:bold}
 .rev{border-top:1px solid #eee;padding:10px 0}
 .rev .rtop{display:flex;gap:8px;align-items:center}
@@ -57,19 +58,25 @@ header h1{font-size:20px;letter-spacing:1px}
 .buybar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ddd}
 .buybar button{flex:1;padding:14px;border:none;font-size:15px;font-weight:bold;border-radius:6px}
 .b1{background:#fff;border:2px solid #111!important;color:#111}
-.b2{background:#25d366;color:#fff}
+.b2{background:var(--acc);color:#fff}
 .fld{width:100%;padding:10px;margin-bottom:6px;font-size:14px}
+.lbl{font-size:13px;color:#555;margin:8px 0 2px;display:block}
+.clr{width:100%;height:42px;border:1px solid #ccc;margin-bottom:6px;background:#fff}
+.bantext{position:absolute;left:0;right:0;bottom:0;padding:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:20px;font-weight:bold}
 </style>
 </head>
 <body>
 
 <div id="home" class="page show">
 <header>
-<h1 onclick="logoTap()">BLACK SHOP</h1>
+<h1 id="shopName" onclick="logoTap()">BLACK SHOP</h1>
 <div><button class="hbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button></div>
 </header>
 <div class="search"><input id="q" placeholder="Search products" oninput="renderList()"></div>
+<div id="announce" style="display:none;background:#ffe9a8;padding:8px;text-align:center;font-size:13px"></div>
+<div id="banner" style="display:none;position:relative"></div>
 <div class="grid" id="list"></div>
+<div id="footer" style="padding:18px;text-align:center;font-size:12px;color:#777"></div>
 </div>
 
 <div id="detail" class="page">
@@ -94,7 +101,7 @@ header h1{font-size:20px;letter-spacing:1px}
 <input class="fld" id="cName" placeholder="Your name">
 <input class="fld" id="cPhone" placeholder="Phone number">
 <textarea class="fld" id="cAddr" placeholder="Full delivery address"></textarea>
-<button class="hbtn" style="background:#25d366;color:#fff;width:100%;padding:14px" onclick="placeOrder()">Place order on WhatsApp</button>
+<button class="hbtn" style="background:var(--acc);color:#fff;width:100%;padding:14px" onclick="placeOrder()">Place order on WhatsApp</button>
 </div>
 </div>
 
@@ -103,6 +110,32 @@ header h1{font-size:20px;letter-spacing:1px}
 <div class="dbox"><div class="sectitle">Connect GitHub (one time)</div>
 <input class="fld" id="aToken" type="password" placeholder="Paste GitHub token here">
 <button class="hbtn" style="background:#111;color:#fff;width:100%;padding:12px" onclick="saveToken()">Save token</button></div>
+<div class="dbox"><div class="sectitle">Customize design</div>
+<label class="lbl">Shop name</label><input class="fld" id="sName" oninput="previewSettings()">
+<label class="lbl">Announcement bar (e.g. Free delivery above 999). Leave empty to hide</label><input class="fld" id="sAnnounce" oninput="previewSettings()">
+<label class="lbl">Home banner photo</label><input class="fld" id="sBannerFile" type="file" accept="image/*">
+<label class="lbl">Text on banner</label><input class="fld" id="sBannerText" oninput="previewSettings()">
+<button class="hbtn" style="background:#eee;margin-bottom:8px" onclick="settings.banner='';applySettings()">Remove banner</button>
+<label class="lbl">Header color</label><input class="clr" type="color" id="sHdr" oninput="previewSettings()">
+<label class="lbl">Header text color</label><input class="clr" type="color" id="sHdrTxt" oninput="previewSettings()">
+<label class="lbl">Order button color</label><input class="clr" type="color" id="sAcc" oninput="previewSettings()">
+<label class="lbl">Rating and discount color</label><input class="clr" type="color" id="sBdg" oninput="previewSettings()">
+<label class="lbl">Page background color</label><input class="clr" type="color" id="sBg" oninput="previewSettings()">
+<label class="lbl">Font</label>
+<select class="fld" id="sFont" onchange="previewSettings()">
+<option value="Arial,Helvetica,sans-serif">Arial</option>
+<option value="Georgia,serif">Georgia (classy)</option>
+<option value="Verdana,sans-serif">Verdana</option>
+<option value="'Trebuchet MS',sans-serif">Trebuchet</option>
+<option value="'Courier New',monospace">Courier (typewriter)</option>
+<option value="Impact,sans-serif">Impact (bold)</option>
+</select>
+<label class="lbl">Products per row</label>
+<select class="fld" id="sCols" onchange="previewSettings()"><option value="1">1 (big cards)</option><option value="2">2</option></select>
+<label class="lbl">WhatsApp number for orders (with 91)</label><input class="fld" id="sWa" type="tel">
+<label class="lbl">Footer text</label><input class="fld" id="sFooter" oninput="previewSettings()">
+<button class="hbtn" id="setBtn" style="background:#111;color:#fff;width:100%;padding:12px;margin-top:8px" onclick="saveSettings()">Save design</button>
+</div>
 <div class="dbox">
 <div class="sectitle">Add or edit product</div>
 <input id="aId" type="hidden">
@@ -135,6 +168,30 @@ var products=[
 ];
 var cart=JSON.parse(localStorage.getItem('bs_cart')||'[]');
 var cur=null,curSize=null;
+var settings={name:'BLACK SHOP',announce:'',banner:'',bannerText:'',header:'#111111',headerText:'#ffffff',accent:'#25d366',bg:'#f1f3f6',badge:'#388e3c',font:'Arial,Helvetica,sans-serif',cols:2,whatsapp:WHATSAPP,footer:''};
+function applySettings(){var r=document.documentElement.style;r.setProperty('--hdr',settings.header);r.setProperty('--hdrtxt',settings.headerText);r.setProperty('--acc',settings.accent);r.setProperty('--bg',settings.bg);r.setProperty('--bdg',settings.badge);r.setProperty('--font',settings.font);r.setProperty('--cols',settings.cols);
+document.title=settings.name;document.getElementById('shopName').innerText=settings.name;
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',settings.header);
+var a=document.getElementById('announce');a.innerText=settings.announce||'';a.style.display=settings.announce?'block':'none';
+var bn=document.getElementById('banner');if(settings.banner){bn.innerHTML='<img src="'+settings.banner+'" style="width:100%;display:block">'+(settings.bannerText?'<div class="bantext">'+settings.bannerText+'</div>':'');bn.style.display='block';}else{bn.style.display='none';}
+document.getElementById('footer').innerText=settings.footer||'';WHATSAPP=settings.whatsapp;}
+function readSettings(){function v(i){return document.getElementById(i).value}
+return {name:v('sName')||'BLACK SHOP',announce:v('sAnnounce'),banner:settings.banner||'',bannerText:v('sBannerText'),header:v('sHdr'),headerText:v('sHdrTxt'),accent:v('sAcc'),bg:v('sBg'),badge:v('sBdg'),font:v('sFont'),cols:parseInt(v('sCols'))||2,whatsapp:v('sWa').replace(/\D/g,'')||settings.whatsapp,footer:v('sFooter')};}
+function previewSettings(){settings=readSettings();applySettings();}
+function fillSettings(){function w(i,x){document.getElementById(i).value=x}
+w('sName',settings.name);w('sAnnounce',settings.announce);w('sBannerText',settings.bannerText);w('sHdr',settings.header);w('sHdrTxt',settings.headerText);w('sAcc',settings.accent);w('sBg',settings.bg);w('sBdg',settings.badge);w('sFont',settings.font);w('sCols',String(settings.cols));w('sWa',settings.whatsapp);w('sFooter',settings.footer);}
+async function saveSettings(){
+if(!localStorage.getItem('bs_token')){alert('First paste and save your GitHub token');return;}
+var s=readSettings();var f=document.getElementById('sBannerFile').files;var btn=document.getElementById('setBtn');
+btn.disabled=true;btn.innerText='Saving, please wait...';var old=settings;
+try{
+if(f.length){var b=await compress(f[0],1200);var path='images/banner'+Date.now()+'.jpg';await putFile(path,b,'Add banner');s.banner=path;}
+await putFile('settings.json',btoa(unescape(encodeURIComponent(JSON.stringify(s)))),'Update design');
+settings=s;applySettings();document.getElementById('sBannerFile').value='';
+alert('Saved. Everyone will see the new design in 1 to 2 minutes.');
+}catch(e){settings=old;applySettings();alert('Could not save: '+e.message);}
+btn.disabled=false;btn.innerText='Save design';}
+
 function save(){localStorage.setItem('bs_cart',JSON.stringify(cart));}
 function show(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show')});document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
 function goHome(){show('home');renderList();}
@@ -180,12 +237,12 @@ m+='Total: Rs '+t;window.open('https://wa.me/'+WHATSAPP+'?text='+m);cart=[];save
 var taps=0,tapTimer=null;
 function logoTap(){taps++;clearTimeout(tapTimer);tapTimer=setTimeout(function(){taps=0},2500);if(taps>=5){taps=0;openAdminLogin();}}
 function openAdminLogin(){var p=prompt('Enter admin password');if(p===ADMIN_PASS){renderAdmin();show('admin');}else if(p!==null){alert('Wrong password');}}
-function renderAdmin(){document.getElementById('aList').innerHTML=products.map(function(p){return '<div class="spec"><span style="width:60%">'+p.name+'</span><span style="width:40%"><button class="hbtn" style="background:#eee" onclick="editP('+p.id+')">Edit</button> <button class="hbtn" style="background:#fbebeb" onclick="delP('+p.id+')">Delete</button></span></div>'}).join('');}
+function renderAdmin(){fillSettings();document.getElementById('aList').innerHTML=products.map(function(p){return '<div class="spec"><span style="width:60%">'+p.name+'</span><span style="width:40%"><button class="hbtn" style="background:#eee" onclick="editP('+p.id+')">Edit</button> <button class="hbtn" style="background:#fbebeb" onclick="delP('+p.id+')">Delete</button></span></div>'}).join('');}
 var OWNER='aadilraza576',REPO='Black-shop';
 function gh(path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+localStorage.getItem('bs_token'),'Accept':'application/vnd.github+json'};return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,opt);}
 function saveToken(){var t=document.getElementById('aToken').value.trim();if(!t){alert('Paste your token first');return;}localStorage.setItem('bs_token',t);document.getElementById('aToken').value='';alert('Token saved on this phone');}
 function setBusy(b){var x=document.getElementById('saveBtn');x.disabled=b;x.innerText=b?'Saving, please wait...':'Save product';}
-function compress(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.8).split(',')[1]);};im.onerror=rej;im.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
+function compress(file,max){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,(max||900)/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.8).split(',')[1]);};im.onerror=rej;im.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
 async function putFile(path,b64,msg){var sha;var g=await gh('/contents/'+path);if(g.ok){sha=(await g.json()).sha;}var body={message:msg,content:b64};if(sha)body.sha=sha;var r=await gh('/contents/'+path,{method:'PUT',body:JSON.stringify(body)});if(!r.ok)throw new Error('GitHub error '+r.status+(r.status==401||r.status==403||r.status==404?' (token wrong or no permission)':''));}
 async function syncProducts(){await putFile('products.json',btoa(unescape(encodeURIComponent(JSON.stringify(products)))),'Update products');}
 async function saveProduct(){
@@ -213,7 +270,8 @@ document.getElementById('aReviews').value=p.reviews.map(function(r){return r.n+'
 async function delP(id){if(!confirm('Delete this product?'))return;if(!localStorage.getItem('bs_token')){alert('Save your GitHub token first');return;}var old=products;products=products.filter(function(p){return p.id!=id});try{await syncProducts();renderAdmin();alert('Deleted. Live in 1 to 2 minutes.');}catch(e){products=old;alert('Could not delete: '+e.message);}}
 fetch('products.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){if(Array.isArray(d)){products=d;renderList();}}).catch(function(){});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-renderList();
+fetch('settings.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&typeof d==='object'){settings=Object.assign(settings,d);applySettings();}}).catch(function(){});
+applySettings();renderList();
 </script>
 </body>
 </html>
