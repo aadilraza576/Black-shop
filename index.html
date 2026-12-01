@@ -65,8 +65,8 @@ header h1{font-size:20px;letter-spacing:1px}
 
 <div id="home" class="page show">
 <header>
-<h1>BLACK SHOP</h1>
-<div><button class="hbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button> <button class="hbtn" onclick="openAdminLogin()">Admin</button></div>
+<h1 onclick="logoTap()">BLACK SHOP</h1>
+<div><button class="hbtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button></div>
 </header>
 <div class="search"><input id="q" placeholder="Search products" oninput="renderList()"></div>
 <div class="grid" id="list"></div>
@@ -129,7 +129,7 @@ header h1{font-size:20px;letter-spacing:1px}
 
 <script>
 var WHATSAPP='917479646066';
-var ADMIN_PASS='1234';
+var ADMIN_PASS='ADIL KING';
 var products=[
 {id:1,name:'Black Cotton T-Shirt',price:499,mrp:999,sizes:['S','M','L','XL'],imgs:['https://picsum.photos/seed/tee1/600/700','https://picsum.photos/seed/tee2/600/700'],fabric:'100% cotton',fit:'Regular fit',care:'Machine wash cold',color:'Black',sleeve:'Half sleeve',desc:'Soft everyday t-shirt with a clean look.',rating:4.3,rcount:128,reviews:[{n:'Rahul',s:5,t:'Great quality and fits well.'},{n:'Aman',s:4,t:'Good fabric for the price.'}]}
 ];
@@ -177,6 +177,8 @@ if(!n||!ph||!a){alert('Please fill name, phone and address');return;}
 var t=0;var m='New order%0AName: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(ph)+'%0AAddress: '+encodeURIComponent(a)+'%0A';
 cart.forEach(function(c){t+=c.price;m+=encodeURIComponent('- '+c.name+' | Size '+c.size+' | Rs '+c.price)+'%0A';});
 m+='Total: Rs '+t;window.open('https://wa.me/'+WHATSAPP+'?text='+m);cart=[];save();goHome();}
+var taps=0,tapTimer=null;
+function logoTap(){taps++;clearTimeout(tapTimer);tapTimer=setTimeout(function(){taps=0},2500);if(taps>=5){taps=0;openAdminLogin();}}
 function openAdminLogin(){var p=prompt('Enter admin password');if(p===ADMIN_PASS){renderAdmin();show('admin');}else if(p!==null){alert('Wrong password');}}
 function renderAdmin(){document.getElementById('aList').innerHTML=products.map(function(p){return '<div class="spec"><span style="width:60%">'+p.name+'</span><span style="width:40%"><button class="hbtn" style="background:#eee" onclick="editP('+p.id+')">Edit</button> <button class="hbtn" style="background:#fbebeb" onclick="delP('+p.id+')">Delete</button></span></div>'}).join('');}
 var OWNER='aadilraza576',REPO='Black-shop';
